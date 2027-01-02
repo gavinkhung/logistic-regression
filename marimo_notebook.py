@@ -1,8 +1,10 @@
-
+# /// script
+# dependencies = ["numpy", "matplotlib", "scikit-learn", "scienceplots"]
+# ///
 
 import marimo
 
-__generated_with = "0.13.1-dev1"
+__generated_with = "0.26.1"
 app = marimo.App(width="medium")
 
 
@@ -14,8 +16,12 @@ def _():
     from mpl_toolkits.mplot3d import Axes3D
     import numpy as np
     import sklearn.datasets as skdatasets
+    import scienceplots
 
     np.random.seed(0)
+    plt.style.use(["science", "no-latex"])
+    # render figures at the same resolution on every machine
+    plt.rcParams["figure.dpi"] = 100
 
     dataset = skdatasets.load_breast_cancer()
 
@@ -92,7 +98,6 @@ def _():
             ("Ground Truth", "Predictions"),
             loc="upper left",
         )
-        plt.show()
 
     dims = 10
     points = np.linspace(0, 1, dims)
@@ -117,6 +122,7 @@ def _():
         create_plots,
         np,
         plot_graphs,
+        plt,
         points_x,
         points_y,
         sigmoid,
@@ -134,6 +140,7 @@ def _(
     create_plots,
     np,
     plot_graphs,
+    plt,
     points_x,
     points_y,
     sigmoid,
@@ -169,6 +176,7 @@ def _(
         points_y,
         surface_predictions,
     )
+    plt.gcf()
     return
 
 
